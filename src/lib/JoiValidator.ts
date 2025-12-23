@@ -2,10 +2,10 @@ import { IFormValidator } from 'form-runner';
 import Joi from "joi";
 import { IJoiValidationMessage } from './IJoiValidationMessage';
 
-export class JoiValidator<T extends Joi.ObjectSchema>
+export class JoiValidator<T extends Joi.Schema>
   implements IFormValidator<IJoiValidationMessage> {
 
-  constructor(private validationSchema: Joi.ObjectSchema) { }
+  constructor(private validationSchema: Joi.Schema) { }
 
   public validate(data: T): Promise<IJoiValidationMessage[]> {
     var jObject = this.validationSchema;

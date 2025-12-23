@@ -1,5 +1,5 @@
-# Form Runner - Zod Plugin 1.0
-This Plugin provides integration of [Zod](https://github.com/colinhacks/zod) Validation library with [Form Runner](https://github.com/callmeyaz/form-runner).
+# Form Runner - Joi Plugin 1.0
+This Plugin provides integration of [Joi](https://github.com/hapijs/joi) Validation library with [Form Runner](https://github.com/callmeyaz/form-runner).
 
 When using Form Runner, install this package and use as explained in next section.
 
@@ -29,16 +29,16 @@ var user = {
 
 ```
 
-Below is an example Zod validation Schema for the above sample JSON:
+Below is an example Joi validation Schema for the above sample JSON:
 
 ```javascript
 
-const userSchema: Zod.Schema = Zod.object({
-    name: Zod.object({
-        firstname: Zod.string("First name not provided"),
-        lastname: Zod.string("Last name not provided")
-    }),
-    address: Zod.string("Address not provided"),
+const userSchema: Joi.Schema = Joi.object({
+  name: Joi.object({
+    firstname: Joi.string().required(),
+    lastname: Joi.string().required()
+  }),
+  address: Joi.string().required()
 });
 
 ```
@@ -49,7 +49,7 @@ Finally, below is how we would use the above setup with Form Runner:
 ```javascript
 
 // Create instance of FormRunner
-var validator = new ZodValidator(userSchema);
+var validator = new JoiValidator(userSchema);
 var runner = new FormRunner<typeof user>(validator, user);
 
 console.log("User: ", JSON.stringify(user))
@@ -88,10 +88,10 @@ runner.validateAsync(user)
 
 # Documentation
 
-Form Runner Zod Plugin is light weight plugin that required the use of following two components:
+Form Runner Joi Plugin is light weight plugin that required the use of following two components:
 
-## IZodValidationMessage
-IZodValidationMessage is an interface that extends IValidationMessage and strong typing to the Zod Validation Messages.
+## IJoiValidationMessage
+IJoiValidationMessage is an interface that extends IValidationMessage and strong typing to the Joi Validation Messages.
 
 | Members  | Type |  Description |
 | ------------ | ----- | ------------ |
@@ -99,10 +99,10 @@ IZodValidationMessage is an interface that extends IValidationMessage and strong
 |  message | string | The error message to be displayed |
 
 
-## ZodValidator
-ZodValidator is extension of IFormValidator<IValidationMessage> and integrates Zod Validation to Form Runner.
+## JoiValidator
+JoiValidator is extension of IFormValidator<IValidationMessage> and integrates Joi Validation to Form Runner.
 
 | Members  | Type |  Description |
 | ------------ | ----- | ------------ |
-|  validate(data: T): Promise<IZodValidationMessage[]> | function | Requires JSON object to validate passed as a paramenter. Returns Promise of type array of IZodValidationMessage objects |
+|  validate(data: T): Promise<IJoiValidationMessage[]> | function | Requires JSON object to validate passed as a paramenter. Returns Promise of type array of IJoiValidationMessage objects |
 

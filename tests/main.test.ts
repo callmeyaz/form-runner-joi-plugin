@@ -10,7 +10,7 @@ var user = {
   address: "123 Main Street"
 };
 
-const userSchema = Joi.object({
+const userSchema: Joi.Schema = Joi.object({
   name: Joi.object({
     firstname: Joi.string().required(),
     lastname: Joi.string().required()
